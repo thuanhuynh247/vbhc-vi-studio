@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VBHC VI Studio — Bàn soạn thảo văn bản hành chính</title>
+<style>
+:root{
+  --muc:#161c22;--muc2:#232b33;--chu:#1b2228;--phu:#5b6670;--nhat:#93a0aa;--vien:#dde3e7;--vien2:#e9edf0;
+  --nen:#f4f3ef;--giay:#fffffe;--xam:#f0f2f1;
+  --co:#b2452a;--co-bg:#fbeeea;--tt:#2a5779;--tt-bg:#eaf2f8;--dung:#1f7a53;--dung-bg:#e9f6ef;--luu:#a07a1e;--luu-bg:#fbf3e1;
+  --vang:16px;--vang2:10px;
+  --om:0 1px 2px rgba(20,24,28,.04),0 1px 1px rgba(20,24,28,.03);
+  --om2:0 4px 16px rgba(20,24,28,.08),0 1px 3px rgba(20,24,28,.06);
+  --om3:0 20px 60px rgba(10,13,16,.28),0 4px 14px rgba(10,13,16,.1);
+  --nhanh:.16s cubic-bezier(.3,0,.2,1)
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:15px/1.6 Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--chu);background:var(--nen);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Georgia,"Noto Serif","Times New Roman",serif;font-weight:500;margin:0;letter-spacing:-.005em}
+h1{font-size:27px;line-height:1.25}
+h3{font-size:16px}
+::selection{background:#cfe0ea}
+aside{position:fixed;inset:0 auto 0 0;width:200px;background:linear-gradient(175deg,var(--muc),var(--muc2) 160%);color:#fff;display:flex;flex-direction:column;padding:26px 0;box-shadow:1px 0 0 rgba(255,255,255,.04) inset}
+aside .ten{font-family:Georgia,"Noto Serif",serif;font-size:17.5px;line-height:1.32;padding:0 20px 22px;display:flex;align-items:center;gap:10px}
+aside .ten::before{content:"";width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#9fd9b8 45%,#2c6a4d);flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.07)}
+aside .ten b{display:block}
+aside .ten small{display:block;font:12px Inter,sans-serif;color:#9aa5ac;margin-top:5px;font-weight:400}
+aside nav{padding:4px 10px}
+aside button{all:unset;display:block;width:100%;box-sizing:border-box;padding:10px 12px;font-size:13.5px;color:#aab3ba;cursor:pointer;border-radius:7px;margin-bottom:2px;transition:background var(--nhanh),color var(--nhanh)}
+aside button:hover{color:#fff;background:rgba(255,255,255,.06)}
+aside button[aria-current=true]{color:#fff;background:rgba(255,255,255,.12);box-shadow:var(--om) ,0 0 0 1px rgba(255,255,255,.06) inset}
+aside button:focus-visible{outline:1px solid #fff;outline-offset:2px}
+aside .chan{margin-top:auto;padding:18px 20px 0;font-size:12px;line-height:1.55;color:#8e98a0;border-top:1px solid rgba(255,255,255,.08)}
+aside .chan b{display:flex;align-items:center;gap:6px;color:#fff;font-weight:500}
+aside .chan b::before{content:"";width:6px;height:6px;border-radius:50%;background:#6b7680}
+aside .chan .lk-mh{all:unset;display:inline;color:#c7d2d8;text-decoration:underline;text-underline-offset:2px;cursor:pointer;font-size:11.5px}
+main{margin-left:200px;padding:40px 48px 64px;max-width:1280px;animation:hien .25s ease both}
+@keyframes hien{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.dau{display:flex;align-items:baseline;justify-content:space-between;gap:24px;border-bottom:1px solid var(--vien);padding-bottom:16px;margin-bottom:26px;position:relative}
+.dau::after{content:"";position:absolute;left:0;bottom:-1px;width:46px;height:1px;background:var(--muc)}
+.dau p{margin:0;color:var(--phu);font-size:13px;text-align:right;line-height:1.5}
+.thu{background:linear-gradient(135deg,var(--muc),var(--muc2));color:#fff;font-size:13px;padding:9px 16px;margin:-12px 0 22px;border-radius:8px;box-shadow:var(--om2)}
+.hai{display:grid;grid-template-columns:340px 1fr;gap:32px;align-items:start}
+label{display:block;font-size:12px;color:var(--phu);margin:0 0 5px;font-weight:500}
+input,select,textarea{width:100%;font:inherit;color:var(--chu);background:var(--giay);border:1px solid var(--vien);border-radius:7px;padding:8px 11px;transition:border-color var(--nhanh),box-shadow var(--nhanh)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--muc);box-shadow:0 0 0 3px rgba(22,28,34,.08)}
+input:hover,select:hover,textarea:hover{border-color:var(--nhat)}
+.truong{margin-bottom:14px}
+textarea{resize:vertical}
+.giay{height:calc(100vh - 262px);min-height:440px;display:flex;flex-direction:column;background:var(--giay);border:1px solid var(--vien);border-radius:var(--vang);box-shadow:var(--om2);overflow:hidden;position:relative}
+.giay:focus-within{border-color:#b7c3cb;box-shadow:var(--om2),0 0 0 3px rgba(22,28,34,.06)}
+#ban_nhap{flex:1;min-height:0;border:0;border-radius:0;resize:none;font:15.5px/1.68 Georgia,"Noto Serif","Times New Roman",serif;white-space:pre-wrap;padding:14px 20px;background:transparent;position:relative;z-index:1}
+#ban_nhap_nen{position:absolute;inset:0;top:var(--nen-top,0);flex:1;min-height:0;font:15.5px/1.68 Georgia,"Noto Serif","Times New Roman",serif;white-space:pre-wrap;word-wrap:break-word;padding:14px 20px;overflow:hidden;pointer-events:none;color:transparent;z-index:0}
+#ban_nhap_nen mark{background:var(--co-bg);color:transparent;border-radius:3px;box-shadow:0 0 0 1px var(--co-bg);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#ban_nhap_nen mark.xong{background:var(--dung-bg);box-shadow:0 0 0 1px var(--dung-bg)}
+.dauvb{display:grid;grid-template-columns:5fr 7fr;gap:20px;padding:20px 20px 16px;border-bottom:1px dashed var(--vien);font:14px/1.45 Georgia,"Noto Serif","Times New Roman",serif;text-align:center;position:relative;z-index:1;background:var(--giay)}
+.dauvb [contenteditable]{outline:none;border-radius:4px;padding:1px 4px;transition:background var(--nhanh)}
+.dauvb [contenteditable]:hover{background:var(--xam)} .dauvb [contenteditable]:focus{background:#f3efe3;box-shadow:0 0 0 2px #e9dfc2}
+.dauvb .d-cq.cuoi,.dauvb .d-qh,.dauvb .d-tn{font-weight:700}
+.dauvb .ke{width:36%;height:0;border-top:1px solid var(--muc);margin:3px auto 9px}
+.dauvb .d-tn+.ke{width:52%}
+.dauvb .d-dd{font-style:italic;color:var(--phu)}
+.nut{font:600 13.5px Inter,sans-serif;background:var(--muc);color:#fff;border:1px solid var(--muc);border-radius:7px;padding:9px 18px;cursor:pointer;box-shadow:var(--om);transition:transform var(--nhanh),box-shadow var(--nhanh),background var(--nhanh)}
+.nut:hover:not(:disabled){background:#232b33;box-shadow:var(--om2);transform:translateY(-1px)}
+.nut:active:not(:disabled){transform:none;box-shadow:var(--om)}
+.nut:disabled{background:var(--nhat);border-color:var(--nhat);cursor:default;box-shadow:none}
+.nut.phu{background:var(--giay);color:var(--muc);border-color:var(--vien)}
+.nut.phu:hover:not(:disabled){background:var(--xam);border-color:var(--nhat)}
+.hang{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.bao{font-size:13px;color:var(--phu)}
+.loi{border:1px solid #e3cfc8;border-left:3px solid var(--co);border-radius:8px;padding:11px 13px;font-size:14px;margin-top:14px;background:var(--co-bg);scroll-margin:16px;animation:lac .3s}
+@keyframes lac{0%,100%{transform:translateX(0)}20%{transform:translateX(-3px)}40%{transform:translateX(3px)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}
+.loi b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:3px;color:var(--co)}
+#o_soan .hai>div:first-child{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding-right:2px}
+details.dv>summary{list-style:none;cursor:pointer;border:1px solid var(--vien);background:var(--giay);border-radius:10px;padding:10px 13px;font-size:13px;display:flex;justify-content:space-between;gap:10px;align-items:baseline;box-shadow:var(--om);transition:box-shadow var(--nhanh)}
+details.dv>summary:hover{box-shadow:var(--om2)}
+details.dv>summary::-webkit-details-marker{display:none}
+details.dv>summary b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+details.dv>summary i{font-style:normal;color:var(--phu);flex:none}
+details.dv[open]>summary{display:none}
+details.dv[open] form{animation:hien .18s ease both}
+.nhe{color:var(--phu);font-size:13px}
+.tom{font-family:Georgia,"Noto Serif",serif;font-size:23px;line-height:1.25}
+.dem{display:flex;gap:0;margin:14px 0 4px;border:1px solid var(--vien);background:var(--giay);border-radius:10px;box-shadow:var(--om);overflow:hidden}
+.dem span{flex:1;padding:9px 10px;font-size:12px;color:var(--phu);border-left:1px solid var(--vien2)}
+.dem span:first-child{border-left:0}
+.dem b{display:block;font:500 21px Georgia,"Noto Serif",serif;color:var(--chu)}
+.muc{margin-top:20px}
+.muc h3{font:600 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--phu);margin-bottom:9px;display:flex;justify-content:space-between}
+.muc h3 span{font-weight:400;letter-spacing:0;text-transform:none}
+.co{background:var(--giay);border:1px solid var(--vien2);border-left:3px solid var(--co);border-radius:9px;padding:11px 13px;margin:0 0 9px;font-size:13.5px;line-height:1.5;box-shadow:var(--om);transition:box-shadow var(--nhanh),transform var(--nhanh)}
+.co:hover{box-shadow:var(--om2);transform:translateY(-1px)}
+.co.tt{border-left-color:var(--tt)} .co.luu{border-left-color:var(--luu)}
+.co.xong{opacity:.5}
+.co .nh{font:700 10.5px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--co);background:var(--co-bg);display:inline-block;padding:2px 7px;border-radius:5px;margin-bottom:4px}
+.co.tt .nh{color:var(--tt);background:var(--tt-bg)} .co.luu .nh{color:var(--luu);background:var(--luu-bg)}
+.co b{display:block;font-weight:600;font-size:14.5px;margin:1px 0 2px}
+.co p{margin:0;color:var(--phu)}
+.co p.gy{color:var(--chu);margin-top:6px;padding-top:6px;border-top:1px dashed var(--vien)}
+.co .viec{margin-top:9px;display:flex;gap:6px;flex-wrap:wrap}
+.lk{font:600 12.5px Inter,sans-serif;background:var(--giay);color:var(--chu);border:1px solid var(--vien);border-radius:6px;padding:5px 10px;cursor:pointer;transition:background var(--nhanh),border-color var(--nhanh)}
+.lk.dam{background:var(--muc);color:#fff;border-color:var(--muc)}
+.lk:hover{background:var(--xam);border-color:var(--nhat)} .lk.dam:hover{background:#2a333b}
+.the{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--vien);background:var(--giay);border-radius:999px;padding:4px 11px;font-size:12.5px;margin:0 6px 6px 0;cursor:pointer;transition:background var(--nhanh),box-shadow var(--nhanh)}
+.the:hover{box-shadow:var(--om)}
+.the::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--dung)}
+.the.soat{border-style:dashed}.the.soat::before{background:var(--luu)}
+.the em{font-style:normal;color:var(--phu)}
+details.cc{margin-top:20px;border-top:1px solid var(--vien);padding-top:14px}
+details.cc>summary{cursor:pointer;font:600 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--phu);display:flex;justify-content:space-between;gap:8px;list-style:none}
+details.cc>summary::-webkit-details-marker{display:none}
+details.cc>summary span{font-weight:400;letter-spacing:0;text-transform:none}
+details.cc>summary::after{content:"+";font-weight:400;margin-left:6px;transition:transform var(--nhanh);display:inline-block}
+details.cc[open]>summary::after{content:"−"}
+details.cc ul{margin:11px 0 0;padding:0;list-style:none}
+details.cc li{padding:8px 0 8px 13px;border-top:1px solid var(--xam);border-left:2px solid transparent;font-size:13px;transition:border-color var(--nhanh)}
+details.cc li.dung{border-left-color:var(--dung)}
+details.cc li .h{display:flex;justify-content:space-between;gap:8px}
+details.cc li .h b{font-weight:600}
+details.cc li .h span{color:var(--phu);font-size:12px;flex:none}
+details.cc li .ty{color:var(--phu);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+details.cc li .tb{font-size:11.5px;color:var(--dung);font-weight:600}
+#guong{position:absolute;visibility:hidden;left:-9999px;top:0;white-space:pre-wrap;overflow-wrap:break-word}
+.rong{color:var(--nhat);font-size:14px;border:1.5px dashed var(--vien);border-radius:var(--vang);padding:44px 24px;text-align:center;background:var(--giay)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;font-size:11.5px;letter-spacing:.03em;color:var(--phu);border-bottom:1px solid var(--muc);padding:7px 8px 7px 0;text-transform:uppercase}
+td{border-bottom:1px solid var(--vien2);padding:9px 8px 9px 0;vertical-align:top}
+tbody tr{transition:background var(--nhanh)} tbody tr:hover{background:var(--xam)}
+.so{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:30px}
+.so div{border-top:2px solid var(--muc);padding-top:12px;background:var(--giay);border-radius:0 0 10px 10px;box-shadow:var(--om);padding:12px 14px 14px;border-left:1px solid var(--vien2);border-right:1px solid var(--vien2);border-bottom:1px solid var(--vien2)}
+.so b{display:block;font:500 31px Georgia,"Noto Serif",serif}
+.so span{font-size:12.5px;color:var(--phu)}
+.van{max-width:680px;font-size:15px}
+.van p{margin:0 0 14px}
+[hidden]{display:none!important}
+.bang-cn{background:linear-gradient(135deg,var(--muc),var(--muc2));color:#fff;font-size:13.5px;padding:10px 18px;display:flex;gap:14px;align-items:center;justify-content:center;box-shadow:var(--om2)}
+.bang-cn button{all:unset;background:#fff;color:var(--muc);font:700 12.5px Inter,sans-serif;padding:6px 13px;border-radius:6px;cursor:pointer;transition:transform var(--nhanh)}
+.bang-cn button:hover{transform:translateY(-1px)}
+.phu-mo-hinh{position:fixed;inset:0;background:rgba(10,13,16,.55);backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;z-index:100;animation:hien .18s ease both}
+.the-mo-hinh{background:#fff;border-radius:14px;max-width:440px;width:92%;padding:30px 30px 26px;box-shadow:var(--om3)}
+.the-mo-hinh h2{font-size:19.5px;margin-bottom:10px}
+.the-mo-hinh p{color:var(--phu);font-size:14px;margin:0 0 17px;line-height:1.55}
+.thanh-tien-do{height:8px;border-radius:999px;background:var(--xam);overflow:hidden;margin:4px 0 8px;box-shadow:inset 0 1px 2px rgba(0,0,0,.06)}
+.thanh-tien-do i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--muc),#3a4753);transition:width .2s;border-radius:999px}
+.the-mo-hinh .hang2{display:flex;justify-content:space-between;font-size:12.5px;color:var(--phu);margin-bottom:18px}
+.the-mo-hinh .nut-hang{display:flex;gap:10px;justify-content:flex-end}
+</style>
+</head>
+<body>
+<div id="bang_cap_nhat" class="bang-cn" hidden>Có bản cập nhật mới (<span id="cn_phien_ban"></span>) đã tải xong. <button id="nut_cap_nhat_ngay" type="button">Khởi động lại để cập nhật</button></div>
+<aside>
+  <div class="ten">VBHC VI Studio<small>Bàn soạn thảo · Windows · chạy trong máy</small></div>
+  <nav>
+    <button data-o="soan" aria-current="true">Soạn nháp</button>
+    <button data-o="trich">Trích thông tin</button>
+    <button data-o="ra">Rà thể thức</button>
+    <button data-o="nhatky">Nhật ký</button>
+  </nav>
+  <div class="chan">
+    <b id="tt_mang">Không dùng mạng</b><span id="tt_mo_hinh">đang kiểm…</span>
+    <div style="margin-top:10px"><button type="button" class="lk-mh" id="nut_chon_mh" hidden>Chọn tệp mô hình khác (.gguf)…</button></div>
+    <div style="margin-top:10px;opacity:.75">Cổng Windows của ứng dụng Bàn soạn thảo VBHC, gốc từ dự án <span id="nguon_goc">nclamvn/vbhc-benchmark</span> (Apache-2.0 / CC BY 4.0). Xem NOTICE trong thư mục cài đặt.</div>
+  </div>
+</aside>
+<div id="phu_mo_hinh" class="phu-mo-hinh" hidden>
+  <div class="the-mo-hinh">
+    <h2>Tải mô hình để soạn thật</h2>
+    <p id="mh_mo_ta">Mô hình (~<span id="mh_kich_thuoc"></span>) giúp máy tự viết bản nháp. Chỉ cần tải một lần, có thể dùng ngay cả khi ngắt mạng sau đó.</p>
+    <div id="mh_dang_cho">
+      <div class="nut-hang">
+        <button class="nut phu" id="nut_bo_qua" type="button">Dùng chế độ thử trước</button>
+        <button class="nut" id="nut_bat_dau_tai" type="button">Tải ngay</button>
+      </div>
+    </div>
+    <div id="mh_dang_tai" hidden>
+      <div class="thanh-tien-do"><i id="mh_thanh"></i></div>
+      <div class="hang2"><span id="mh_so" >0%</span><span id="mh_toc_do"></span></div>
+      <div class="nut-hang"><button class="nut phu" id="nut_huy_tai" type="button">Huỷ, dùng chế độ thử</button></div>
+    </div>
+    <div id="mh_loi" class="loi" hidden style="margin-top:0"></div>
+  </div>
+</div>
+<main>
+<div id="bang_thu" class="thu" hidden>Chế độ thử giao diện. Kết quả ở đây không do mô hình viết — hãy chọn tệp mô hình (.gguf) ở góc dưới bên trái để dùng mô hình thật.</div>
+
+<section id="o_soan">
+  <div class="dau"><h1>Soạn nháp</h1><p>Mô hình viết, máy kiểm, người duyệt và ký.<br>Bốn loại: công văn, thông báo, quyết định cá biệt, công điện.</p></div>
+  <div class="hai">
+    <div>
+      <details class="dv" id="dau_vao" open><summary><b id="dv_tom"></b><i>Sửa đầu vào</i></summary>
+      <form id="f_soan">
+        <div class="truong"><label for="loai">Loại văn bản</label><select id="loai"></select></div>
+        <div class="truong"><label for="co_quan">Cơ quan ban hành</label><input id="co_quan" placeholder="Văn phòng UBND tỉnh" spellcheck="false" autocomplete="off" required></div>
+        <div class="truong"><label for="so_ky_hieu">Số, ký hiệu</label><input id="so_ky_hieu" placeholder="145/TB-UBND" spellcheck="false" autocomplete="off" required></div>
+        <div class="truong"><label for="ngay">Ngày ban hành</label><input id="ngay" type="date" required></div>
+        <div class="truong"><label for="trich_yeu">Trích yếu nội dung</label><textarea id="trich_yeu" rows="4" spellcheck="false" required></textarea></div>
+        <button class="nut" id="nut_soan">Soạn nháp</button>
+        <span class="bao" id="bao_soan" role="status"></span>
+      </form></details>
+      <div id="tc_soan" class="loi" hidden></div>
+      <div id="kiem" style="margin-top:16px" hidden></div>
+    </div>
+    <div>
+      <div id="cho_nhap" class="rong">Điền năm trường bên trái rồi bấm Soạn nháp.<br>Một bản nháp mất khoảng nửa phút.</div>
+      <div id="vung_nhap" hidden>
+        <label for="ban_nhap">Bản nháp, sửa trực tiếp tại đây</label>
+        <div class="giay"><div class="dauvb" id="dau_vb" hidden></div><div id="ban_nhap_nen" aria-hidden="true"></div><textarea id="ban_nhap" spellcheck="false"></textarea></div>
+        <div class="hang">
+          <button class="nut" id="nut_chot_soan" type="button">Chốt bản này</button>
+          <button class="nut phu" id="nut_chep" type="button">Chốt và sao chép</button>
+          <span class="bao" id="bao_chot_soan" role="status"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="o_trich" hidden>
+  <div class="dau"><h1>Trích thông tin</h1><p>Dán văn bản, nhận bốn trường để vào sổ.<br>Người soát lại trước khi chốt.</p></div>
+  <div class="hai" style="grid-template-columns:1fr 380px">
+    <div>
+      <label for="van_ban">Văn bản</label>
+      <textarea id="van_ban" rows="16" spellcheck="false" placeholder="Dán toàn văn văn bản vào đây"></textarea>
+      <div class="hang"><button class="nut" id="nut_trich" type="button">Trích</button><span class="bao" id="bao_trich" role="status"></span></div>
+      <div id="tc_trich" class="loi" hidden></div>
+    </div>
+    <div>
+      <div id="cho_trich" class="rong">Bốn trường sẽ hiện ở đây.</div>
+      <div id="vung_trich" hidden>
+        <div class="truong"><label for="t_so">Số, ký hiệu</label><input id="t_so" spellcheck="false"></div>
+        <div class="truong"><label for="t_ngay">Ngày ban hành</label><input id="t_ngay" spellcheck="false"></div>
+        <div class="truong"><label for="t_loai">Loại văn bản</label><input id="t_loai" spellcheck="false"></div>
+        <div class="truong"><label for="t_ty">Trích yếu</label><textarea id="t_ty" rows="5" spellcheck="false"></textarea></div>
+        <div class="hang"><button class="nut" id="nut_chot_trich" type="button">Chốt</button><span class="bao" id="bao_chot_trich" role="status"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="o_ra" hidden>
+  <div class="dau"><h1>Rà thể thức</h1><p>Chưa mở cho văn bản dán từ ngoài.</p></div>
+  <div class="van">
+    <p>Luật thể thức đang chạy tự động trên mọi bản nháp ở ô Soạn nháp. Ở đó chữ sạch và máy biết trước loại, số ký hiệu.</p>
+    <p>Với văn bản dán từ ngoài, luật có thể báo nhầm khá nhiều trên văn bản thật quét ảnh hoặc có bố cục khác thường. Đọc tay cờ báo thì phần lớn là báo nhầm.</p>
+    <p>Ô này mở khi đã có số đo độ đúng của cờ trên văn bản thật.</p>
+  </div>
+</section>
+
+<section id="o_nhatky" hidden>
+  <div class="dau"><h1>Nhật ký</h1><p>Lưu trong máy này, không gửi đi đâu.</p></div>
+  <div class="so">
+    <div><b id="nk_phien">0</b><span>bản nháp đã soạn</span></div>
+    <div><b id="nk_chot">0</b><span>đã chốt</span></div>
+    <div><b id="nk_sua">—</b><span>mức sửa trung vị</span></div>
+    <div><b id="nk_giu">0</b><span>chốt không sửa chữ nào</span></div>
+  </div>
+  <table><thead><tr><th>Lúc</th><th>Ô</th><th>Nội dung</th><th>Máy kiểm</th><th>Giây</th><th>Mức sửa</th></tr></thead><tbody id="nk_bang"></tbody></table>
+</section>
+<div id="guong" aria-hidden="true"></div>
+</main>
+<script>
+const $ = i => document.getElementById(i);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pt = x => x == null ? '—' : (x * 100).toFixed(1).replace('.', ',') + '%';
+async function goi(duong, than) {
+  const r = await fetch(duong, than ? {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(than)} : {});
+  return {ma: r.status, d: await r.json()};
+}
+function mo(o) {
+  for (const s of ['soan', 'trich', 'ra', 'nhatky']) $('o_' + s).hidden = s !== o;
+  document.querySelectorAll('aside nav button').forEach(b => b.setAttribute('aria-current', b.dataset.o === o));
+  if (o === 'nhatky') nap_nhat_ky();
+}
+document.querySelectorAll('aside nav button').forEach(b => b.onclick = () => mo(b.dataset.o));
+
+async function nap_trang_thai() {
+  const {d} = await goi('/api/trang_thai');
+  if (!$('loai').options.length) {
+    d.loai_soan.forEach(l => $('loai').add(new Option(l, l)));
+    const g = document.createElement('optgroup'); g.label = 'Chưa hỗ trợ ở bản này'; chua = Object.keys(d.loai_chua);
+    chua.forEach(l => g.appendChild(new Option(l, l))); $('loai').appendChild(g);
+  }
+  $('bang_thu').hidden = d.che_do !== 'thu';
+  $('tt_mo_hinh').textContent = d.mo_hinh + ' · ' + d.ket_noi_ngoai_bi_chan + ' kết nối ra ngoài'; $('tt_mo_hinh').title = d.goc || '';
+}
+// Nút "Chọn tệp mô hình" chỉ hiện khi chạy trong Electron (window.vbhc do electron/preload.cjs cấp).
+if (window.vbhc) {
+  $('nut_chon_mh').hidden = false;
+  $('nut_chon_mh').onclick = async () => { await window.vbhc.chonModel(); };
+
+  // Tự tải mô hình lần đầu, để dân văn phòng không phải tự tìm/tự chuyển đổi tệp .gguf.
+  const dinhDang = (byte) => {
+    if (!byte) return '…'; const gb = byte / (1024 ** 3);
+    return gb >= 1 ? gb.toFixed(1).replace('.', ',') + ' GB' : Math.round(byte / (1024 ** 2)) + ' MB';
+  };
+  (async () => {
+    const [tt, nguon] = await Promise.all([window.vbhc.trangThaiModel(), window.vbhc.nguonModel()]);
+    if (tt.ton_tai || !nguon || !nguon.url) return; // đã có mô hình, hoặc chưa có gì để tải
+    $('mh_kich_thuoc').textContent = dinhDang(nguon.kich_thuoc_byte);
+    $('phu_mo_hinh').hidden = false;
+    $('nut_bo_qua').onclick = () => { $('phu_mo_hinh').hidden = true; };
+    let t0 = 0, daTruoc = 0;
+    window.vbhc.onTienDoTaiModel(({ daTai, tong }) => {
+      const pt_ = tong ? Math.round(daTai / tong * 100) : 0;
+      $('mh_thanh').style.width = pt_ + '%'; $('mh_so').textContent = pt_ + '% · ' + dinhDang(daTai) + ' / ' + dinhDang(tong);
+      const gio = Date.now();
+      if (t0 && gio > t0) { const toc = (daTai - daTruoc) / ((gio - t0) / 1000); if (toc > 0) $('mh_toc_do').textContent = dinhDang(toc) + '/giây'; }
+      t0 = gio; daTruoc = daTai;
+    });
+    window.vbhc.onDangKiemModel(() => { $('mh_so').textContent = 'Đang kiểm tệp…'; $('mh_toc_do').textContent = ''; });
+    $('nut_bat_dau_tai').onclick = async () => {
+      $('mh_dang_cho').hidden = true; $('mh_dang_tai').hidden = false; $('mh_loi').hidden = true;
+      $('nut_huy_tai').onclick = () => window.vbhc.huyTaiModel();
+      try {
+        await window.vbhc.taiModel(nguon);
+        $('phu_mo_hinh').hidden = true;
+        nap_trang_thai();
+      } catch (e) {
+        $('mh_dang_cho').hidden = false; $('mh_dang_tai').hidden = true;
+        hien_loi($('mh_loi'), 'Tải chưa xong', String(e?.message || e));
+      }
+    };
+  })();
+
+  window.vbhc.onCapNhatSanSang(({ phien_ban }) => {
+    $('cn_phien_ban').textContent = phien_ban || '';
+    $('bang_cap_nhat').hidden = false;
+    $('nut_cap_nhat_ngay').onclick = () => window.vbhc.capNhatNgay();
+  });
+}
+async function cho_viec(id, bao, nhan) {
+  const t0 = Date.now();
+  for (;;) {
+    const {d} = await goi('/api/viec/' + id);
+    if (d.trang_thai === 'xong' || d.trang_thai === 'loi' || d.trang_thai === 'tu_choi') return d;
+    const s = Math.round((Date.now() - t0) / 1000);
+    bao.textContent = d.trang_thai === 'cho' ? `Đang chờ, trước đó còn ${d.truoc} việc` : `${nhan}… ${s} giây`;
+    await new Promise(r => setTimeout(r, 700));
+  }
+}
+function hien_loi(o, tieu_de, noi_dung) { o.hidden = false; o.innerHTML = `<b>${esc(tieu_de)}</b>${esc(noi_dung)}`; o.scrollIntoView({block: 'nearest', behavior: 'smooth'}); }
+
+let phien_soan = null, phien_trich = null, chua = [];
+$('f_soan').onsubmit = async e => {
+  e.preventDefault(); $('tc_soan').hidden = true; $('nut_soan').disabled = true; $('bao_soan').textContent = ''; $('bao_chot_soan').textContent = '';
+  const than = {loai: $('loai').value, co_quan: $('co_quan').value, so_ky_hieu: $('so_ky_hieu').value, ngay: $('ngay').value, trich_yeu: $('trich_yeu').value};
+  try {
+    const {ma, d} = await goi('/api/soan', than);
+    if (ma !== 200) { chua.includes(than.loai) ? hien_loi($('tc_soan'), 'Loại này chưa hỗ trợ', `Bản này chưa soạn được ${than.loai}. Nhu cầu đã được ghi vào nhật ký để xét cho bản sau.`) : hien_loi($('tc_soan'), 'Chưa soạn được', d.tu_choi || d.loi); return; }
+    const v = await cho_viec(d.id, $('bao_soan'), 'Đang viết');
+    if (v.trang_thai !== 'xong') { hien_loi($('tc_soan'), 'Chưa soạn được', v.loi); $('bao_soan').textContent = ''; return; }
+    phien_soan = d.id; const k = v.ket_qua;
+    $('cho_nhap').hidden = true; $('vung_nhap').hidden = false; ve_dau(k); $('ban_nhap').scrollTop = 0; $('dau_vao').parentElement.scrollTop = 0; $('nut_chot_soan').disabled = false;
+    $('bao_soan').textContent = ''; $('dv_tom').textContent = `${than.loai} · ${than.so_ky_hieu} · ${than.ngay.split('-').reverse().join('/')}`; $('dau_vao').open = false; ve_kiem(k); ve_nen();
+  } catch (x) { hien_loi($('tc_soan'), 'Lỗi', String(x)); }
+  finally { $('nut_soan').disabled = false; nap_trang_thai(); }
+};
+// Phần đầu văn bản: máy chủ tách khối tên cơ quan khỏi khối quốc hiệu, trang bày thành hai khối như mẫu Nghị định 30. Chữ của mô hình giữ nguyên:
+// nếu người dùng không sửa ô nào ở phần đầu thì bản chốt ghép lại đúng từng ký tự bản nháp gốc.
+let dau = null;
+const o_dau = (lop, chu) => `<div class="${lop}" contenteditable="plaintext-only" spellcheck="false">${esc(chu)}</div>`;
+function ve_dau(k) {
+  const p = k.phan_dau, t = $('ban_nhap'), o = $('dau_vb');
+  if (!p) { dau = null; o.hidden = true; t.value = k.ban_nhap; dat_le_nen(); return; }
+  dau = p; t.value = k.ban_nhap.slice(p.dau_tho.length + p.noi.length);
+  o.innerHTML = `<div>${p.co_quan.map((x, i) => o_dau('d-cq' + (i === p.co_quan.length - 1 ? ' cuoi' : ''), x)).join('')}<div class="ke"></div>${o_dau('d-so', p.so)}</div><div>${o_dau('d-qh', p.quoc_hieu)}${o_dau('d-tn', p.tieu_ngu)}<div class="ke"></div>${o_dau('d-dd', p.dia_danh_ngay)}</div>`; o.hidden = false;
+  dat_le_nen();
+}
+// Lớp tô sáng nằm sau khung soạn: đo chiều cao phần đầu văn bản (nếu có) để lớp tô không đè lên đó.
+function dat_le_nen() { const o = $('dau_vb'), nen = $('ban_nhap_nen'); nen.style.setProperty('--nen-top', (o.hidden ? 0 : o.offsetHeight) + 'px'); }
+// Tô màu các chỗ bị gắn cờ (Trung thực) ngay trong bản nháp, đọc trực tiếp từ danh sách cờ hiện có — chữ nào đã sửa thì tự hết tô vì chuỗi cũ không còn trong văn bản nữa.
+function ve_nen() {
+  const nen = $('ban_nhap_nen'); if (!nen) return;
+  const bn = $('ban_nhap').value;
+  const cum = kq_soan ? [...new Set(kq_soan.co.map(c => c.doi_tuong).filter(Boolean))] : [];
+  if (!cum.length) { nen.textContent = bn; return; }
+  const chan = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp('(' + cum.map(chan).join('|') + ')', 'g');
+  nen.innerHTML = bn.split(re).map(doan => cum.includes(doan) ? `<mark>${esc(doan)}</mark>` : esc(doan)).join('');
+}
+$('ban_nhap').addEventListener('input', ve_nen);
+$('ban_nhap').addEventListener('scroll', () => { $('ban_nhap_nen').style.transform = `translateY(${-$('ban_nhap').scrollTop}px)`; });
+function dau_hien() { const l = c => [...$('dau_vb').querySelectorAll('.d-' + c)].map(e => e.textContent.replace(/\s+/g, ' ').trim()); return {co_quan: l('cq').filter(x => x), so: l('so')[0], quoc_hieu: l('qh')[0], tieu_ngu: l('tn')[0], dia_danh_ngay: l('dd')[0]}; }
+function dau_da_sua() { const h = dau_hien(); return h.co_quan.join('|') !== dau.co_quan.join('|') || ['so', 'quoc_hieu', 'tieu_ngu', 'dia_danh_ngay'].some(x => h[x] !== dau[x]); }
+function ban_day_du() {
+  const than = $('ban_nhap').value; if (!dau) return than; if (!dau_da_sua()) return dau.dau_tho + dau.noi + than;
+  const h = dau_hien(), cq = h.co_quan, n = Math.max(cq.length, 2), D = [];
+  for (let i = 0; i < n; i++) D.push([cq[i] || '', i === 0 ? h.quoc_hieu : i === 1 ? h.tieu_ngu : ''].filter(x => x).join('     '));
+  return D.join('\n') + '\n\n' + [h.so, h.dia_danh_ngay].filter(x => x).join('     ') + '\n' + dau.noi + than;
+}
+// Bản chép sang Word: phần đầu là bảng hai cột, để dán ra vẫn là hai khối tách nhau.
+function ban_html() {
+  const kieu = 'font-family:\'Times New Roman\',serif;font-size:13pt', doan = $('ban_nhap').value.split('\n').filter(x => x.trim()).map(x => `<p style="margin:0 0 6pt;${kieu}">${esc(x.trim())}</p>`).join('');
+  if (!dau) return doan; const h = dau_hien(), cq = h.co_quan;
+  return `<table style="width:100%;border-collapse:collapse;${kieu}"><tr><td style="width:42%;text-align:center;vertical-align:top">${cq.map((x, i) => i === cq.length - 1 ? `<b>${esc(x)}</b>` : esc(x)).join('<br>')}<br><br>${esc(h.so)}</td>`
+    + `<td style="text-align:center;vertical-align:top"><b>${esc(h.quoc_hieu)}</b><br><b><u>${esc(h.tieu_ngu)}</u></b><br><br><i>${esc(h.dia_danh_ngay)}</i></td></tr></table><p></p>${doan}`;
+}
+const NHOM = {vien_dan: 'Viện dẫn', vai: 'Vai, thẩm quyền', thoi_diem: 'Thời điểm', lap: 'Lặp'};
+let kq_soan = null;
+function ve_kiem(k) {
+  kq_soan = k; const tt = k.the_thuc.loi, n = k.co.length + tt.length, bn = $('ban_nhap').value, dung = [...new Set(k.vien_dan_dung)], soat = [...new Set(k.vien_dan_nguoi_soat)];
+  const lan = (ds, x) => { const c = ds.filter(y => y === x).length; return c > 1 ? ` <em>×${c}</em>` : ''; };
+  let h = `<div class="tom">${n ? n + ' chỗ cần soát' : 'Máy không thấy lỗi'}</div><div class="nhe">${n ? 'Sửa trong bản nháp rồi chốt.' : 'Vẫn cần người đọc lại trước khi ký.'} Máy viết trong ${String(k.giay).replace('.', ',')} giây.</div>`;
+  h += `<div class="dem"><span><b>${n}</b>cờ</span><span><b>${dung.length}</b>viện dẫn đúng</span><span><b>${soat.length}</b>người tự soát</span></div>`;
+  if (k.canh_bao.length) h += `<div class="muc">${k.canh_bao.map(c => `<div class="co luu"><div class="nh">Lưu ý</div><p>${esc(c)}</p></div>`).join('')}</div>`;
+  if (k.co.length) h += `<div class="muc"><h3>Trung thực <span>${k.co.length} cờ</span></h3>` + k.co.map((c, i) => `<div class="co" data-i="${i}"><div class="nh">${NHOM[c.nhom] || c.nhom}</div><b>${esc(c.doi_tuong || c.ma)}</b><p>${esc(c.giai_thich[0].toUpperCase() + c.giai_thich.slice(1))}.</p>${c.goi_y ? `<p class="gy">${esc(c.goi_y)}</p>` : ''}`
+    + `<div class="viec">${c.doi_tuong && bn.includes(c.doi_tuong) ? `<button class="lk" data-toi="${esc(c.doi_tuong)}">Tới chỗ đó</button>` : ''}${c.thay && bn.includes(c.thay.tu) ? `<button class="lk dam" data-thay="${i}">Thay bằng ${esc(c.thay.bang)}</button>` : ''}</div></div>`).join('') + '</div>';
+  if (tt.length) h += `<div class="muc"><h3>Thể thức <span>${tt.length} cờ</span></h3>` + tt.map(c => `<div class="co tt"><div class="nh">Thể thức</div><b>${esc(c.ten)}</b><p>${esc(c.chi_tiet)}</p><p class="gy">${esc(c.can_cu)}</p></div>`).join('') + '</div>';
+  if (dung.length) h += `<div class="muc"><h3>Viện dẫn đã đối chiếu đúng <span>số, ngày, trích yếu</span></h3>${dung.map(x => `<span class="the" data-toi="${esc(x)}">${esc(x)}${lan(k.vien_dan_dung, x)}</span>`).join('')}</div>`;
+  if (soat.length) h += `<div class="muc"><h3>Viện dẫn máy không kiểm được <span>người tự soát</span></h3>${soat.map(x => `<span class="the soat" data-toi="${esc(x)}">${esc(x)}${lan(k.vien_dan_nguoi_soat, x)}</span>`).join('')}</div>`;
+  const cc = k.can_cu_dua.map(x => ({...x, dung: bn.includes(x.ky_hieu)})).sort((a, b) => b.dung - a.dung), nd = cc.filter(x => x.dung).length;
+  h += `<details class="cc"><summary>Căn cứ máy đã đưa <span>${nd}/${cc.length} có trong bản nháp</span></summary><ul>${cc.map(x => `<li class="${x.dung ? 'dung' : ''}" title="${esc(x.trich_yeu)}"><div class="h"><b>${esc(x.ky_hieu)}</b><span>${esc(x.ngay.split('-').reverse().join('/'))}</span></div><div class="ty">${esc(x.trich_yeu)}</div>${x.dung ? '<div class="tb">có trong bản nháp</div>' : ''}</li>`).join('')}</ul></details>`;
+  $('kiem').innerHTML = h; $('kiem').hidden = false;
+}
+// Cuộn khung bản nháp tới một chuỗi và bôi chọn nó. Bấm lại thì sang chỗ kế tiếp. Đo vị trí bằng một khối gương cùng kiểu chữ, để không đụng vào nội dung và lịch sử hoàn tác của khung.
+function toi_cho(chuoi) {
+  const t = $('ban_nhap'), g = $('guong'), cs = getComputedStyle(t); let i = t.value.indexOf(chuoi, t.value.slice(t.selectionStart, t.selectionEnd) === chuoi ? t.selectionEnd : 0);
+  if (i < 0) i = t.value.indexOf(chuoi); if (i < 0) return false;
+  g.style.font = cs.font; g.style.lineHeight = cs.lineHeight; g.style.padding = cs.padding; g.style.width = t.clientWidth + 'px'; g.textContent = t.value.slice(0, i);
+  t.focus(); t.setSelectionRange(i, i + chuoi.length); t.scrollTo({top: Math.max(0, g.offsetHeight - t.clientHeight * 0.4), behavior: 'smooth'}); return true;
+}
+// Thay mọi chỗ khớp nguyên văn, đi từ cuối lên. Dùng lệnh chèn chữ của trình duyệt để Cmd+Z hoàn tác được.
+function thay_het(tu, bang) {
+  const t = $('ban_nhap'); let n = 0, i = t.value.lastIndexOf(tu); t.focus();
+  while (i >= 0) { t.setSelectionRange(i, i + tu.length); if (!document.execCommand('insertText', false, bang)) t.setRangeText(bang, i, i + tu.length, 'end'); n++; i = i > 0 ? t.value.lastIndexOf(tu, i - 1) : -1; }
+  return n;
+}
+$('kiem').onclick = e => {
+  const b = e.target.closest('[data-toi],[data-thay]'); if (!b) return;
+  if (b.dataset.toi) return void toi_cho(b.dataset.toi);
+  const c = kq_soan.co[+b.dataset.thay], n = thay_het(c.thay.tu, c.thay.bang), the = b.closest('.co');
+  b.outerHTML = `<span class="nhe">Đã thay ${n} chỗ. Soát lại các chỗ viết tắt hoặc viết khác.</span>`; the.classList.add('xong'); toi_cho(c.thay.bang); ve_nen();
+};
+async function chot_soan(dau) {
+  const {ma, d} = await goi('/api/chot', {id: phien_soan, ban_chot: ban_day_du()});
+  $('bao_chot_soan').textContent = ma === 200 ? `${dau} · mức sửa ${pt(d.muc_sua)}` : (d.tu_choi || d.loi);
+}
+$('nut_chot_soan').onclick = () => chot_soan('Đã ghi nhật ký');
+// Sao chép cũng là chốt: người dùng thường chép bản đã sửa sang Word rồi đi tiếp, nếu không ghi lúc này thì sổ mất phiên đó.
+$('nut_chep').onclick = async () => {
+  const chu = ban_day_du();
+  try { await navigator.clipboard.write([new ClipboardItem({'text/plain': new Blob([chu], {type: 'text/plain'}), 'text/html': new Blob([ban_html()], {type: 'text/html'})})]); }
+  catch (x) { try { await navigator.clipboard.writeText(chu); } catch (y) { $('ban_nhap').select(); document.execCommand('copy'); } }
+  chot_soan('Đã sao chép và ghi nhật ký');
+};
+
+$('nut_trich').onclick = async () => {
+  $('tc_trich').hidden = true; $('nut_trich').disabled = true; $('bao_trich').textContent = ''; $('bao_chot_trich').textContent = '';
+  try {
+    const {ma, d} = await goi('/api/trich', {van_ban: $('van_ban').value});
+    if (ma !== 200) { hien_loi($('tc_trich'), 'Chưa trích được', d.tu_choi || d.loi); return; }
+    const v = await cho_viec(d.id, $('bao_trich'), 'Đang đọc');
+    if (v.trang_thai !== 'xong') { hien_loi($('tc_trich'), 'Chưa trích được', v.loi); $('bao_trich').textContent = ''; return; }
+    const t = v.ket_qua.truong;
+    if (!t) { hien_loi($('tc_trich'), 'Mô hình không trả đủ bốn trường', v.ket_qua.tho); $('bao_trich').textContent = ''; return; }
+    phien_trich = d.id; $('cho_trich').hidden = true; $('vung_trich').hidden = false;
+    $('t_so').value = t.so_ky_hieu; $('t_ngay').value = t.ngay_ban_hanh; $('t_loai').value = t.loai_van_ban; $('t_ty').value = t.trich_yeu;
+    $('bao_trich').textContent = `Xong sau ${String(v.ket_qua.giay).replace('.', ',')} giây`;
+  } catch (x) { hien_loi($('tc_trich'), 'Lỗi', String(x)); }
+  finally { $('nut_trich').disabled = false; nap_trang_thai(); }
+};
+$('nut_chot_trich').onclick = async () => {
+  const {ma, d} = await goi('/api/chot', {id: phien_trich, ban_chot: {so_ky_hieu: $('t_so').value, ngay_ban_hanh: $('t_ngay').value, loai_van_ban: $('t_loai').value, trich_yeu: $('t_ty').value}});
+  $('bao_chot_trich').textContent = ma === 200 ? `Đã ghi nhật ký · mức sửa ${pt(d.muc_sua)}` : (d.tu_choi || d.loi);
+};
+async function nap_nhat_ky() {
+  const {d} = await goi('/api/thong_ke');
+  $('nk_phien').textContent = d.soan.phien; $('nk_chot').textContent = d.soan.da_chot; $('nk_sua').textContent = pt(d.soan.muc_sua_trung_vi); $('nk_giu').textContent = d.soan.giu_nguyen;
+  $('nk_bang').innerHTML = d.gan_day.map(p => `<tr><td>${esc((p.luc_tao || '').replace('T', ' '))}</td><td>${p.o === 'soan' ? 'Soạn' : 'Trích'}</td><td>${esc(p.tom_tat)}</td><td>${p.o === 'soan' ? (p.so_co ? p.so_co + ' cờ' : 'không cờ') : (p.sach ? 'đủ 4 trường' : 'thiếu trường')}</td><td>${p.thoi_gian == null ? '' : String(p.thoi_gian).replace('.', ',')}</td><td>${p.muc_sua == null ? 'chưa chốt' : pt(p.muc_sua)}</td></tr>`).join('') || '<tr><td colspan="6" class="nhe">Chưa có phiên nào.</td></tr>';
+}
+nap_trang_thai();
+</script>
+</body>
+</html>

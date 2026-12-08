@@ -1,0 +1,41 @@
+name: Build Windows (.exe) — VBHC VI Studio
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: npm test --if-present
+      - run: npm run build:win -- --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vbhc-vi-studio-windows
+          path: release/*.exe
+      - name: Read version
+        id: ver
+        shell: bash
+        run: echo "v=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+      - if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.v }}
+          target_commitish: ${{ github.sha }}
+          name: VBHC VI Studio v${{ steps.ver.outputs.v }}
+          make_latest: true
+          body: |
+            Bàn soạn thảo văn bản hành chính Việt Nam (Nghị định 30/2020/NĐ-CP) cho Windows 10/11 (64-bit), chạy local.
+            - **VBHC-VI-Studio-Setup-x64.exe**: bộ cài đặt (có lối tắt Desktop, gỡ cài đặt được)
+            - **VBHC-VI-Studio-Portable-x64.exe**: bản chạy ngay, không cần cài
+            Windows có thể cảnh báo SmartScreen vì ứng dụng chưa ký số: bấm "More info" → "Run anyway".
+            Mặc định chạy ở chế độ thử (không cần mô hình). Để dùng mô hình thật, xem HUONG_DAN_MO_HINH.md.
+            Hướng dẫn: https://github.com/thuanhuynh247/vbhc-vi-studio#readme
+          files: release/*.exe

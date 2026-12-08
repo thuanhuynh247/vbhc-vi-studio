@@ -1,0 +1,15 @@
+{
+  "v": 3,
+  "createdOnFiles": {"v": 1, "at": "2026-12-07T01:20:12Z"},
+  "title": "Poster VBHC VI Studio — giới thiệu & cài đặt nhanh",
+  "launch": {"view": "focused", "file": "Main.dc.html"},
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {"x": 0, "y": 0, "w": 794, "h": 1123, "paper": "a4"}
+  },
+  "order": ["Main.dc.html"],
+  "notes": {},
+  "designSystems": [
+    {"title": "AT SOLUTION", "namespace": "at-solution", "artifact": "https://claude.ai/artifact/Vd7CZ4ic7v1FsDQnGmS7EN", "version": null, "copiedAt": "2026-12-07T01:20:12Z"}
+  ]
+}

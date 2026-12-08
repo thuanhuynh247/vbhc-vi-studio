@@ -1,0 +1,8 @@
+{
+  "_huong_dan": "Sau khi có tệp .gguf thật (xem HUONG_DAN_MO_HINH.md), tải nó lên một GitHub Release hoặc một kho Hugging Face, rồi sửa 4 trường dưới đây và đẩy (push, hoặc sửa trực tiếp trên GitHub web) tệp này lên nhánh main của repo. Ứng dụng đã cài trên mọi máy sẽ tự đọc bản mới nhất ở đây khi mở lên, KHÔNG cần build lại hay cài lại .exe.",
+  "phien_ban": "0.0.0-chua-co",
+  "ten_tep": "vbhc-v1-8b-q4_k_m.gguf",
+  "url": "",
+  "sha256": "",
+  "kich_thuoc_byte": 0
+}

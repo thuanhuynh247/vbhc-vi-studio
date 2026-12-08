@@ -1,0 +1,59 @@
+# asar TẮT (false) có chủ đích, giống congvan-vi-studio: server/index.mjs được Electron
+# spawn làm tiến trình "node" riêng (ELECTRON_RUN_AS_NODE=1) và node-llama-cpp cần load
+# các tệp nhị phân gốc (.node, thư viện llama.cpp biên dịch sẵn) từ node_modules nằm
+# cạnh nó trên đĩa — đóng gói trong .asar sẽ làm hỏng việc nạp các tệp nhị phân này.
+appId: com.huynhanhthuan.vbhcvistudio
+productName: VBHC VI Studio
+copyright: Copyright © 2026 Huynh Anh Thuan
+asar: false
+directories:
+  output: release
+  buildResources: build
+files:
+  - electron/**/*
+  - server/**/*
+  - package.json
+  - node_modules/**/*
+  - "!node_modules/electron/**"
+  - "!node_modules/electron-builder/**"
+  - "!node_modules/.bin/**"
+  - "!node_modules/.cache/**"
+  - "!release/**"
+extraResources:
+  - from: app
+    to: ui
+  - from: data
+    to: data
+  - from: licenses
+    to: licenses
+  - from: NOTICE.md
+    to: NOTICE.md
+  - from: model-source.json
+    to: model-source.json
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+nsis:
+  artifactName: VBHC-VI-Studio-${version}-${arch}-setup.${ext}
+  # oneClick/perMachine: cài 1 cú bấm, không hỏi gì, không cần quyền admin (perMachine:
+  # false cài cho riêng người dùng hiện tại) — phù hợp dân văn phòng tự cài, máy công ty
+  # thường không có quyền admin.
+  oneClick: true
+  perMachine: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: VBHC VI Studio
+  uninstallDisplayName: VBHC VI Studio
+  runAfterFinish: true
+portable:
+  artifactName: VBHC-VI-Studio-${version}-${arch}-portable.${ext}
+publish:
+  provider: github
+  owner: thuanhuynh247
+  repo: vbhc-vi-studio

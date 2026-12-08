@@ -1,0 +1,32 @@
+{
+  "name": "vbhc-vi-studio",
+  "productName": "VBHC VI Studio",
+  "version": "1.0.0",
+  "description": "Bàn soạn thảo văn bản hành chính Việt Nam (Nghị định 30/2020/NĐ-CP) chạy local trên Windows, offline sau khi có mô hình. Cổng Windows của ứng dụng Bàn soạn thảo VBHC (nclamvn/vbhc-benchmark).",
+  "main": "electron/main.mjs",
+  "author": "Huynh Anh Thuan",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/thuanhuynh247/vbhc-vi-studio",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/thuanhuynh247/vbhc-vi-studio.git"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "electron .",
+    "server": "node server/index.mjs",
+    "test": "node --test test/*.test.mjs",
+    "pack:dir": "electron-builder --config electron-builder.yml --dir",
+    "build:win": "electron-builder --config electron-builder.yml --win"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11",
+    "node-llama-cpp": "^3.6.0"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8"
+  }
+}
