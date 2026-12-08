@@ -5,75 +5,177 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>VBHC VI Studio — Bàn soạn thảo văn bản hành chính cho Windows</title>
 <meta name="description" content="Soạn nháp công văn, thông báo, quyết định, công điện đúng thể thức Nghị định 30/2020/NĐ-CP — tự tra cứu, tự kiểm viện dẫn và thể thức. Chạy 100% trong máy, cho Windows." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2314110d'/%3E%3Cpath d='M7 6h10M7 11h10M7 16h6' stroke='%23c9a227' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
-:root{--muc:#111;--chu:#1a1a1a;--phu:#5c5c5c;--nhat:#8a8a8a;--vien:#e2e2e2;--nen:#fafafa;--giay:#fff;--vang:#c9a227}
+:root{
+  --ink:#14110d; --chu:#1d1a15; --phu:#6b645a; --nhat:#9b9388;
+  --vien:#e7e1d5; --vien-dam:#d8d0c0; --nen:#faf8f4; --giay:#ffffff;
+  --vang:#b8862e; --vang-nhat:#f4e9d2;
+  --xanh:#2f6e4f; --xanh-nhat:#e7f1ec;
+  --bk:#1a3a6b; --bk-nhat:#e8eef8;
+  --bo-goc:10px; --bo-nho:6px;
+  --om:0 1px 2px rgba(20,17,13,.04), 0 8px 24px -12px rgba(20,17,13,.10);
+  --om2:0 2px 6px rgba(20,17,13,.06), 0 16px 40px -16px rgba(20,17,13,.16);
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--nen);color:var(--chu);font:16px/1.65 Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"Noto Serif",Georgia,"Times New Roman",serif;font-weight:500;margin:0 0 .4em}
-.wrap{max-width:920px;margin:0 auto;padding:0 24px}
-a{color:var(--muc)}
-nav.top{position:sticky;top:0;z-index:50;background:rgba(250,250,250,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--vien)}
-nav.top .wrap{display:flex;align-items:center;justify-content:space-between;padding:16px 24px}
-.brand{font-family:"Noto Serif",Georgia,serif;font-weight:600;font-size:17px}
-.nav-links{display:flex;gap:26px;font-size:14px;color:var(--phu)}
-.nav-links a{text-decoration:none;color:var(--phu)}
-.nav-links a:hover{color:var(--chu)}
-@media (max-width:680px){.nav-links{display:none}}
-header.hero{padding:96px 0 64px;border-bottom:1px solid var(--vien)}
-.thu-huy{display:inline-block;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--phu);border:1px solid var(--vien);border-radius:999px;padding:5px 14px;margin-bottom:22px}
-header.hero h1{font-size:42px;line-height:1.2;max-width:760px}
-header.hero p.lead{font-size:18px;color:var(--phu);max-width:620px;margin:18px 0 32px}
-.cta-row{display:flex;gap:14px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;font:600 14.5px Inter,sans-serif;padding:13px 24px;border-radius:3px;text-decoration:none;border:1px solid var(--muc)}
-.btn.dam{background:var(--muc);color:#fff}
-.btn.phu{background:var(--giay);color:var(--muc)}
-.btn small{font-weight:400;opacity:.75}
-section{padding:64px 0;border-bottom:1px solid var(--vien)}
+h1,h2,h3{font-family:"Noto Serif",Georgia,"Times New Roman",serif;font-weight:500;margin:0 0 .4em;color:var(--ink)}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+a{color:var(--ink)}
+section{scroll-margin-top:76px}
+
+/* Nav */
+nav.top{position:sticky;top:0;z-index:50;background:rgba(250,248,244,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--vien)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;padding:15px 24px}
+.brand{display:flex;align-items:center;gap:9px;font-family:"Noto Serif",Georgia,serif;font-weight:600;font-size:17px;color:var(--ink);text-decoration:none}
+.brand .dau{width:28px;height:28px;border-radius:7px;background:var(--ink);display:flex;align-items:center;justify-content:center;flex:none}
+.brand .dau svg{width:15px;height:15px}
+.nav-links{display:flex;gap:28px;font-size:14px;color:var(--phu)}
+.nav-links a{text-decoration:none;color:var(--phu);transition:color .15s}
+.nav-links a:hover{color:var(--ink)}
+@media (max-width:700px){.nav-links{display:none}}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:9px;font:600 14.5px Inter,sans-serif;padding:13px 22px;border-radius:var(--bo-nho);text-decoration:none;border:1px solid var(--ink);transition:transform .15s ease,box-shadow .15s ease,opacity .15s ease}
+.btn svg{flex:none}
+.btn.dam{background:var(--ink);color:#fff;box-shadow:var(--om)}
+.btn.dam:hover{transform:translateY(-1px);box-shadow:var(--om2)}
+.btn.phu{background:var(--giay);color:var(--ink)}
+.btn.phu:hover{background:var(--vien);border-color:var(--vien-dam)}
+.btn small{font-weight:400;opacity:.7}
+
+/* Hero */
+header.hero{position:relative;padding:104px 0 68px;border-bottom:1px solid var(--vien);overflow:hidden}
+header.hero::before{content:"";position:absolute;top:-180px;right:-160px;width:420px;height:420px;border-radius:9999px;background:radial-gradient(circle,rgba(184,134,46,.14),transparent 70%);pointer-events:none}
+header.hero .wrap{position:relative}
+.thu-huy{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--phu);border:1px solid var(--vien-dam);border-radius:999px;padding:6px 14px 6px 10px;margin-bottom:24px;background:var(--giay)}
+.thu-huy .cham{width:6px;height:6px;border-radius:999px;background:var(--xanh)}
+header.hero h1{font-size:44px;line-height:1.22;max-width:780px;letter-spacing:-.01em}
+header.hero p.lead{font-size:18px;color:var(--phu);max-width:620px;margin:20px 0 34px}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.tin-cay{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;font-size:13.5px;color:var(--phu)}
+.tin-cay span{display:inline-flex;align-items:center;gap:7px}
+.tin-cay svg{flex:none;color:var(--xanh)}
+.canh-bao{display:flex;gap:12px;background:var(--vang-nhat);border:1px solid #e6d3a0;border-radius:var(--bo-nho);padding:16px 18px;font-size:14px;color:#5c4a1a;margin-top:30px;max-width:680px}
+.canh-bao svg{flex:none;margin-top:2px;color:var(--vang)}
+
+/* Sections */
+section{padding:68px 0;border-bottom:1px solid var(--vien)}
 section.cuoi{border-bottom:0}
-.luoi{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:28px}
-@media (max-width:680px){.luoi{grid-template-columns:1fr}}
-.the{border:1px solid var(--vien);border-radius:4px;padding:22px 24px;background:var(--giay)}
+.nhan{display:inline-block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--vang);font-weight:600;margin-bottom:10px}
+section h2{font-size:28px}
+section > .wrap > p{color:var(--phu);max-width:680px;font-size:15.5px}
+
+/* Feature cards */
+.luoi{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:30px}
+@media (max-width:700px){.luoi{grid-template-columns:1fr}}
+.the{border:1px solid var(--vien);border-radius:var(--bo-goc);padding:24px 26px;background:var(--giay);box-shadow:var(--om);transition:box-shadow .2s ease,transform .2s ease}
+.the:hover{box-shadow:var(--om2);transform:translateY(-2px)}
+.the .biu{width:38px;height:38px;border-radius:9px;background:var(--vang-nhat);color:var(--vang);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.the .biu svg{width:19px;height:19px}
 .the h3{font-size:17px}
 .the p{color:var(--phu);margin:8px 0 0;font-size:14.5px}
-.so{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:28px}
-@media (max-width:680px){.so{grid-template-columns:repeat(2,1fr)}}
-.so .k{font:500 30px "Noto Serif",Georgia,serif}
-.so .n{font-size:13px;color:var(--phu)}
-.mo-code{background:#f1f1f1;border:1px solid var(--vien);border-radius:4px;padding:16px 18px;font:13px/1.6 "SFMono-Regular",Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
+
+/* Stats */
+.so{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:30px;background:var(--vien);border:1px solid var(--vien);border-radius:var(--bo-goc);overflow:hidden}
+@media (max-width:700px){.so{grid-template-columns:repeat(2,1fr)}}
+.so > div{background:var(--giay);padding:22px 20px}
+.so .k{font:500 30px "Noto Serif",Georgia,serif;color:var(--ink)}
+.so .n{font-size:13px;color:var(--phu);margin-top:4px}
+
+/* Download */
+.tai-khoi{border:1px solid var(--vien);border-radius:var(--bo-goc);background:var(--giay);box-shadow:var(--om);padding:28px 30px;margin-top:26px}
+.tai-khoi .hang{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--vien)}
+.tai-khoi .hang:last-child{border-bottom:0;padding-bottom:0}
+.tai-khoi .hang:first-child{padding-top:0}
+.tai-khoi .ten{display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px}
+.tai-khoi .ten .biu{width:32px;height:32px;border-radius:8px;background:var(--bk-nhat);color:var(--bk);display:flex;align-items:center;justify-content:center;flex:none}
+.tai-khoi .ten .biu svg{width:16px;height:16px}
+.tai-khoi .meta{font-size:13px;color:var(--nhat);margin-top:2px}
+
+/* Model section */
+.mo-hinh-khoi{display:flex;gap:22px;align-items:flex-start;margin-top:26px;flex-wrap:wrap}
+.mo-hinh-khoi .biu{width:46px;height:46px;border-radius:11px;background:var(--xanh-nhat);color:var(--xanh);display:flex;align-items:center;justify-content:center;flex:none}
+.mo-hinh-khoi .biu svg{width:22px;height:22px}
+.mo-hinh-khoi p{margin:0}
 .note{font-size:13.5px;color:var(--phu);margin-top:14px}
-.qr{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-top:24px}
-.qr img{width:150px;height:150px;border:1px solid var(--vien);border-radius:4px;background:#fff}
-footer{padding:40px 0;color:var(--phu);font-size:13px}
-footer a{color:var(--phu)}
-.canh-bao{background:#fff8ec;border:1px solid #e9d6a8;border-radius:4px;padding:16px 18px;font-size:14px;color:#5c4a1a;margin-top:24px}
+
+/* Donation card */
+.ung-ho-khoi{display:flex;gap:28px;align-items:flex-start;margin-top:30px;flex-wrap:wrap}
+.qr-the{background:var(--giay);border:1px solid var(--vien);border-radius:var(--bo-goc);box-shadow:var(--om);padding:18px;flex:none}
+.qr-the img{display:block;width:200px;height:auto;border-radius:7px}
+.tk-the{flex:1 1 260px;min-width:260px;background:var(--giay);border:1px solid var(--vien);border-radius:var(--bo-goc);box-shadow:var(--om);padding:22px 24px}
+.tk-the .hang{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0}
+.tk-the .hang + .hang{border-top:1px solid var(--vien)}
+.tk-the .nhan2{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--phu);white-space:nowrap;flex:none}
+.tk-the .gia-tri{text-align:right}
+.tk-the .gia-tri{font-weight:700;font-size:15px}
+.tk-the .gia-tri.ma-so{display:inline-block;font:600 15.5px "SFMono-Regular",Menlo,Consolas,monospace;letter-spacing:.02em;color:var(--bk);background:var(--bk-nhat);padding:4px 10px;border-radius:5px}
+.tk-the .ngan-hang{color:var(--xanh)}
+
+/* Footer */
+footer{padding:36px 0;color:var(--phu);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--phu);text-decoration:underline}
+footer a:hover{color:var(--ink)}
 </style>
 </head>
 <body>
 <nav class="top"><div class="wrap">
-  <div class="brand">VBHC VI Studio</div>
-  <div class="nav-links"><a href="#tinh-nang">Tính năng</a><a href="#tai">Tải xuống</a><a href="#mo-hinh">Mô hình</a><a href="#nguon-goc">Nguồn gốc</a></div>
+  <a class="brand" href="#">
+    <span class="dau"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a227" stroke-width="1.8" stroke-linecap="round"><path d="M7 6h10M7 11h10M7 16h6"/></svg></span>
+    VBHC VI Studio
+  </a>
+  <div class="nav-links"><a href="#tinh-nang">Tính năng</a><a href="#tai">Tải xuống</a><a href="#mo-hinh">Mô hình</a><a href="#nguon-goc">Nguồn gốc</a><a href="#ung-ho">Ủng hộ</a></div>
   <a class="btn dam" href="#tai" style="padding:9px 18px">Tải cho Windows</a>
 </div></nav>
 
 <header class="hero"><div class="wrap">
-  <span class="thu-huy">Windows 10/11 · 64-bit · chạy local</span>
+  <span class="thu-huy"><span class="cham"></span>Windows 10/11 · 64-bit · chạy local</span>
   <h1>Bàn soạn thảo văn bản hành chính, đúng thể thức Nghị định 30/2020/NĐ-CP.</h1>
   <p class="lead">Soạn nháp công văn, thông báo, quyết định cá biệt, công điện — máy tự tra cứu văn bản quy phạm liên quan, tự kiểm viện dẫn, thể thức và thời điểm trước khi bạn duyệt và ký. Không gửi dữ liệu ra ngoài máy.</p>
   <div class="cta-row">
-    <a class="btn dam" id="lk-setup" href="https://github.com/thuanhuynh247/vbhc-vi-studio/releases/latest" target="_blank" rel="noopener">Tải bộ cài (.exe) <small>Setup x64</small></a>
-    <a class="btn phu" id="lk-portable" href="https://github.com/thuanhuynh247/vbhc-vi-studio/releases/latest" target="_blank" rel="noopener">Bản chạy ngay <small>Portable x64</small></a>
+    <a class="btn dam" id="lk-setup" href="https://github.com/thuanhuynh247/vbhc-vi-studio/releases/latest" target="_blank" rel="noopener">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/></svg>
+      Tải bộ cài (.exe) <small>Setup x64</small>
+    </a>
+    <a class="btn phu" id="lk-portable" href="https://github.com/thuanhuynh247/vbhc-vi-studio/releases/latest" target="_blank" rel="noopener">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v18l15-9z"/></svg>
+      Bản chạy ngay <small>Portable x64</small>
+    </a>
   </div>
-  <div class="canh-bao">Bộ cài là một cú bấm: không hỏi gì, không cần quyền admin, tự mở app sau khi cài. Mặc định chạy <b>chế độ thử</b> — khi có mô hình, app tự hiện nút tải, không phải cài lại.</div>
+  <div class="tin-cay">
+    <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Không gửi dữ liệu ra ngoài máy</span>
+    <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Rà tự động theo Nghị định 30</span>
+    <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Miễn phí, mã nguồn mở</span>
+  </div>
+  <div class="canh-bao">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+    <div>Bộ cài là một cú bấm: không hỏi gì, không cần quyền admin, tự mở app sau khi cài. Mặc định chạy <b>chế độ thử</b> — khi có mô hình, app tự hiện nút tải, không phải cài lại.</div>
+  </div>
 </div></header>
 
 <section id="tinh-nang"><div class="wrap">
+  <span class="nhan">Tính năng</span>
   <h2>Bốn việc</h2>
   <div class="luoi">
-    <div class="the"><h3>Soạn nháp</h3><p>Điền cơ quan, số ký hiệu, ngày, trích yếu — máy viết bản nháp đầy đủ thể thức, tự điền căn cứ pháp lý đã tra cứu, gắn cờ mọi chỗ cần soát trước khi ký.</p></div>
-    <div class="the"><h3>Trích thông tin</h3><p>Dán văn bản, nhận lại số ký hiệu, ngày ban hành, loại văn bản, trích yếu để vào sổ công văn.</p></div>
-    <div class="the"><h3>Rà thể thức</h3><p>Luật thể thức Nghị định 30 (Phụ lục I) chạy tự động trên mọi bản nháp: quốc hiệu, tiêu ngữ, số ký hiệu, nơi nhận, lưu VT…</p></div>
-    <div class="the"><h3>Nhật ký</h3><p>Mọi phiên đã chốt lưu trong một tệp JSONL ngay trên máy bạn — không gửi đi đâu, xem lại mức sửa so với bản máy viết.</p></div>
+    <div class="the">
+      <div class="biu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6M9 9h1"/></svg></div>
+      <h3>Soạn nháp</h3><p>Điền cơ quan, số ký hiệu, ngày, trích yếu — máy viết bản nháp đầy đủ thể thức, tự điền căn cứ pháp lý đã tra cứu, gắn cờ mọi chỗ cần soát trước khi ký.</p>
+    </div>
+    <div class="the">
+      <div class="biu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
+      <h3>Trích thông tin</h3><p>Dán văn bản, nhận lại số ký hiệu, ngày ban hành, loại văn bản, trích yếu để vào sổ công văn.</p>
+    </div>
+    <div class="the">
+      <div class="biu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+      <h3>Rà thể thức</h3><p>Luật thể thức Nghị định 30 (Phụ lục I) chạy tự động trên mọi bản nháp: quốc hiệu, tiêu ngữ, số ký hiệu, nơi nhận, lưu VT…</p>
+    </div>
+    <div class="the">
+      <div class="biu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+      <h3>Nhật ký</h3><p>Mọi phiên đã chốt lưu trong một tệp JSONL ngay trên máy bạn — không gửi đi đâu, xem lại mức sửa so với bản máy viết.</p>
+    </div>
   </div>
   <div class="so">
     <div><div class="k">4</div><div class="n">loại văn bản soạn được ở bản này</div></div>
@@ -84,37 +186,64 @@ footer a{color:var(--phu)}
 </div></section>
 
 <section id="tai"><div class="wrap">
-  <h2>Tải xuống</h2>
+  <span class="nhan">Tải xuống</span>
+  <h2>Cài cho Windows</h2>
   <p>Phiên bản mới nhất luôn ở trang <a href="https://github.com/thuanhuynh247/vbhc-vi-studio/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>. Windows có thể cảnh báo SmartScreen vì ứng dụng chưa ký số: bấm "More info" → "Run anyway".</p>
-  <div class="cta-row">
-    <a class="btn dam" href="https://github.com/thuanhuynh247/vbhc-vi-studio/releases/latest" target="_blank" rel="noopener">VBHC-VI-Studio-Setup-x64.exe</a>
-    <a class="btn phu" href="https://github.com/thuanhuynh247/vbhc-vi-studio/releases/latest" target="_blank" rel="noopener">VBHC-VI-Studio-Portable-x64.exe</a>
+  <div class="tai-khoi">
+    <div class="hang">
+      <div>
+        <div class="ten"><span class="biu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/></svg></span>VBHC-VI-Studio-Setup-x64.exe</div>
+        <div class="meta">Bộ cài đầy đủ — khuyên dùng cho máy làm việc thường ngày</div>
+      </div>
+      <a class="btn dam" href="https://github.com/thuanhuynh247/vbhc-vi-studio/releases/latest" target="_blank" rel="noopener">Tải xuống</a>
+    </div>
+    <div class="hang">
+      <div>
+        <div class="ten"><span class="biu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v18l15-9z"/></svg></span>VBHC-VI-Studio-Portable-x64.exe</div>
+        <div class="meta">Không cần cài — chạy ngay từ USB hoặc ổ mạng dùng chung</div>
+      </div>
+      <a class="btn phu" href="https://github.com/thuanhuynh247/vbhc-vi-studio/releases/latest" target="_blank" rel="noopener">Tải xuống</a>
+    </div>
   </div>
 </div></section>
 
 <section id="mo-hinh"><div class="wrap">
-  <h2>Mô hình</h2>
-  <p>Ứng dụng tự chạy ở <b>chế độ thử</b> khi chưa có mô hình — đủ để xem giao diện và cách máy kiểm hoạt động. Khi mô hình đã sẵn sàng, lần mở app đầu tiên sẽ tự hiện khung <b>"Tải mô hình để soạn thật"</b> với thanh tiến độ — chỉ cần bấm Tải ngay, không cần tải thủ công hay biết gì về định dạng tệp. Vẫn có thể bấm "Chọn tệp mô hình khác (.gguf)…" nếu muốn dùng một bản đã có sẵn trên ổ mạng công ty.</p>
-  <p class="note">Xem cách tự chuẩn bị tệp mô hình này ở <a href="https://github.com/thuanhuynh247/vbhc-vi-studio/blob/main/HUONG_DAN_MO_HINH.md" target="_blank" rel="noopener">HUONG_DAN_MO_HINH.md</a>.</p>
+  <span class="nhan">Mô hình</span>
+  <h2>Chạy thử ngay, nâng cấp khi sẵn sàng</h2>
+  <div class="mo-hinh-khoi">
+    <div class="biu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h.01M15 9h.01M9 15h6"/></svg></div>
+    <div>
+      <p>Ứng dụng tự chạy ở <b>chế độ thử</b> khi chưa có mô hình — đủ để xem giao diện và cách máy kiểm hoạt động. Khi mô hình đã sẵn sàng, lần mở app đầu tiên sẽ tự hiện khung <b>"Tải mô hình để soạn thật"</b> với thanh tiến độ — chỉ cần bấm Tải ngay, không cần tải thủ công hay biết gì về định dạng tệp. Vẫn có thể bấm "Chọn tệp mô hình khác (.gguf)…" nếu muốn dùng một bản đã có sẵn trên ổ mạng công ty.</p>
+      <p class="note">Xem cách tự chuẩn bị tệp mô hình này ở <a href="https://github.com/thuanhuynh247/vbhc-vi-studio/blob/main/HUONG_DAN_MO_HINH.md" target="_blank" rel="noopener">HUONG_DAN_MO_HINH.md</a>.</p>
+    </div>
+  </div>
 </div></section>
 
 <section id="nguon-goc"><div class="wrap">
-  <h2>Nguồn gốc</h2>
+  <span class="nhan">Nguồn gốc</span>
+  <h2>Dựa trên một dự án mở</h2>
   <p>VBHC VI Studio là bản chuyển thể cho Windows của ứng dụng "Bàn soạn thảo VBHC", một phần của dự án mở <a href="https://github.com/nclamvn/vbhc-benchmark" target="_blank" rel="noopener">nclamvn/vbhc-benchmark</a> (Nguyễn Cảnh Lâm) — mã nguồn Apache 2.0, dữ liệu CC BY 4.0. Bản gốc chạy Python + MLX, chỉ trên Mac. Bản này viết lại phần lõi bằng Node/JavaScript và dùng <code>node-llama-cpp</code> để chạy mô hình GGUF trên Windows.</p>
   <p class="note">Chi tiết đầy đủ về nguồn gốc, tác giả và giấy phép từng phần ở <a href="https://github.com/thuanhuynh247/vbhc-vi-studio/blob/main/NOTICE.md" target="_blank" rel="noopener">NOTICE.md</a>.</p>
 </div></section>
 
 <section id="ung-ho" class="cuoi"><div class="wrap">
-  <h2>Ủng hộ</h2>
-  <p>Ứng dụng miễn phí và mã nguồn mở. Nếu thấy hữu ích, mời mình một ly cà phê:</p>
-  <div class="qr">
-    <img src="https://img.vietqr.io/image/MB-0000000000-compact2.png?amount=20000&addInfo=Ung%20ho%20VBHC%20VI%20Studio" alt="Mã QR chuyển khoản ủng hộ" />
-    <div class="note">Thay số tài khoản ngân hàng ở ảnh QR này bằng của bạn trước khi đăng trang.</div>
+  <span class="nhan">Ủng hộ</span>
+  <h2>Mời một ly cà phê</h2>
+  <p>Ứng dụng miễn phí và mã nguồn mở, làm ngoài giờ. Nếu thấy hữu ích, mời mình một ly cà phê để dự án chạy thêm được một chút:</p>
+  <div class="ung-ho-khoi">
+    <div class="qr-the"><img src="assets/qr-vietcombank.png" alt="Mã QR VietQR Vietcombank — Huỳnh Anh Thuận" /></div>
+    <div class="tk-the">
+      <div class="hang"><span class="nhan2">Ngân hàng</span><span class="gia-tri ngan-hang">Vietcombank</span></div>
+      <div class="hang"><span class="nhan2">Chủ tài khoản</span><span class="gia-tri">Huỳnh Anh Thuận</span></div>
+      <div class="hang"><span class="nhan2">Số tài khoản</span><span class="gia-tri ma-so">0161001623062</span></div>
+      <div class="hang"><span class="nhan2">Chi nhánh</span><span class="gia-tri">CN Huế</span></div>
+    </div>
   </div>
 </div></section>
 
 <footer><div class="wrap">
-  © 2026 Huynh Anh Thuan · <a href="https://github.com/thuanhuynh247/vbhc-vi-studio">GitHub</a> · Dựa trên <a href="https://github.com/nclamvn/vbhc-benchmark">nclamvn/vbhc-benchmark</a>, Apache-2.0 / CC BY 4.0.
+  <div>© 2026 Huynh Anh Thuan · <a href="https://github.com/thuanhuynh247/vbhc-vi-studio">GitHub</a></div>
+  <div>Dựa trên <a href="https://github.com/nclamvn/vbhc-benchmark">nclamvn/vbhc-benchmark</a>, Apache-2.0 / CC BY 4.0.</div>
 </div></footer>
 </body>
 </html>
