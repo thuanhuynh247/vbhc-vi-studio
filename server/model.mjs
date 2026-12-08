@@ -91,13 +91,22 @@ export class MayThat extends Loi {
       let tl = '';
       const prompt = loiChatMl(de);
       const tokens = this.model.tokenize(prompt);
+      // Tích luỹ toàn bộ token đã sinh rồi detokenize cả danh sách mỗi lần, thay vì
+      // detokenize từng token rời rạc: tokenizer của llama.cpp làm việc ở mức byte UTF-8,
+      // nên một ký tự có dấu tiếng Việt (ố, ấ, ồ, ệ...) thường bị tách thành 2-3 token liền
+      // nhau. Detokenize một token đứng giữa ranh giới đó sẽ ra chuỗi byte dang dở, sinh ký
+      // tự rác hoặc dấu nổi lạc chỗ (vd "Số" + dấu ´ rời, "đấu" tách thành "đâ u"). Detokenize
+      // cả mảng cho đúng ranh giới byte, rồi lấy phần mới bằng cách so độ dài.
+      const sinhRa = [];
       for await (const token of sequence.evaluate(tokens, {
         temperature: temperature ?? 0.0,
         repeatPenalty: repeatPenalty ? { penalty: repeatPenalty, lastTokens: 64 } : undefined,
         maxTokens,
       })) {
-        const chunk = this.model.detokenize([token]);
-        tl += chunk;
+        sinhRa.push(token);
+        const truocDo = tl;
+        tl = this.model.detokenize(sinhRa);
+        const chunk = tl.slice(truocDo.length);
         if (dungSauMoiDong && chunk.includes('\n')) {
           const cat = khoiLap(tl);
           if (cat !== null) { tl = tl.slice(0, cat); break; }
