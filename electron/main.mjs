@@ -4,7 +4,8 @@
 // chế độ "thử" (không mô hình) hay "thật" (node-llama-cpp + tệp .gguf người dùng cung cấp)
 // tuỳ theo đường dẫn mô hình đã lưu trong userData/config.json.
 import { app, BrowserWindow, shell, dialog, Menu, ipcMain, Notification } from 'electron';
-import { autoUpdater } from 'electron-updater';
+import electronUpdaterPkg from 'electron-updater';
+const { autoUpdater } = electronUpdaterPkg;
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
