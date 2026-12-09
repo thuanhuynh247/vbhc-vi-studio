@@ -210,6 +210,7 @@ tbody tr{transition:background var(--nhanh)} tbody tr:hover{background:var(--xam
         <div class="hang">
           <button class="nut" id="nut_chot_soan" type="button">Chốt bản này</button>
           <button class="nut phu" id="nut_chep" type="button">Chốt và sao chép</button>
+          <button class="nut phu" id="nut_xuat_word" type="button" hidden>Xuất file Word (.docx)</button>
           <span class="bao" id="bao_chot_soan" role="status"></span>
         </div>
       </div>
@@ -289,6 +290,22 @@ async function nap_trang_thai() {
 if (window.vbhc) {
   $('nut_chon_mh').hidden = false;
   $('nut_chon_mh').onclick = async () => { await window.vbhc.chonModel(); };
+
+  // Xuất file Word (.docx) thật — chỉ có trong bản Electron (cần hộp thoại Lưu dưới dạng
+  // và quyền ghi đĩa qua electron/xuat_word.mjs). Chốt bản nháp luôn, giống nút sao chép,
+  // để không mất phiên nếu người dùng xuất file rồi đóng ứng dụng.
+  $('nut_xuat_word').hidden = false;
+  $('nut_xuat_word').onclick = async () => {
+    $('nut_xuat_word').disabled = true; $('bao_chot_soan').textContent = 'Đang xuất…';
+    try {
+      const r = await window.vbhc.xuatWord({ dau: dau ? dau_hien() : null, than: $('ban_nhap').value });
+      if (r.huy) { $('bao_chot_soan').textContent = ''; return; }
+      if (r.loi) { $('bao_chot_soan').textContent = ''; hien_loi($('tc_soan'), 'Chưa xuất được file Word', r.loi); return; }
+      await chot_soan('Đã xuất file Word và ghi nhật ký');
+    } finally {
+      $('nut_xuat_word').disabled = false;
+    }
+  };
 
   // Tự tải mô hình lần đầu, để dân văn phòng không phải tự tìm/tự chuyển đổi tệp .gguf.
   const dinhDang = (byte) => {

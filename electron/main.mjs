@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { docNguonMoHinh, taiVe, sha256CuaTep } from './tai_mo_hinh.mjs';
+import { taoDocxBuffer, tenTepGoiY } from './xuat_word.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -179,6 +180,25 @@ function registerIpc() {
   });
 
   ipcMain.handle('app:cap_nhat_ngay', () => { autoUpdater.quitAndInstall(); });
+
+  // Xuất bản nháp ra tệp Word (.docx) thật: hỏi nơi lưu rồi ghi tệp, thay vì chỉ sao
+  // chép HTML và trông chờ Word tự diễn giải đúng khi dán.
+  ipcMain.handle('file:xuatWord', async (_ev, { dau, than } = {}) => {
+    const goiY = tenTepGoiY(dau);
+    const r = await dialog.showSaveDialog(mainWindow, {
+      title: 'Xuất file Word',
+      defaultPath: goiY,
+      filters: [{ name: 'Tài liệu Word', extensions: ['docx'] }],
+    });
+    if (r.canceled || !r.filePath) return { huy: true };
+    try {
+      const bo = await taoDocxBuffer({ dau, than });
+      fs.writeFileSync(r.filePath, bo);
+      return { ok: true, duong_dan: r.filePath };
+    } catch (err) {
+      return { loi: err?.message || String(err) };
+    }
+  });
 }
 
 // Tự kiểm bản mới: giống Chrome/Zalo — mở app thấy bản mới thì tự tải nền, báo khi tải

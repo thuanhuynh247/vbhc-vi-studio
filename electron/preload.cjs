@@ -6,6 +6,9 @@ contextBridge.exposeInMainWorld('vbhc', {
   chonModel: () => ipcRenderer.invoke('model:chon'),
   trangThaiModel: () => ipcRenderer.invoke('model:trang_thai'),
 
+  // Xuất bản nháp ra tệp Word (.docx) thật, có hộp thoại Lưu dưới dạng
+  xuatWord: (payload) => ipcRenderer.invoke('file:xuatWord', payload),
+
   // Tự tải mô hình (xem electron/tai_mo_hinh.mjs)
   nguonModel: () => ipcRenderer.invoke('model:nguon'),
   taiModel: (nguon) => ipcRenderer.invoke('model:tai', nguon),
